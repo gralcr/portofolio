@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio igo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">MyPortfolio</div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skill</a></li>
+          <li><a href="#projects">Project</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- About section -->
+    <section id="about" class="about-me" data-aos="fade-up">
+      <h1>🪄 Hallo, saya <strong><span id="typing"></span><span class="cursor">|</span></strong></h1>
+      <p><span id="welcome-text"></span><span class="cursor">|</span></p>
+      <p>
+        Saya adalah seorang <strong>Siswa SMK Plus Pelita Nusantara</strong> yang senang membuat aplikasi web menggunakan <strong>HTML, CSS, dan JavaScript</strong>.
+      </p>
+      <p>Saya percaya bahwa teknologi adalah alat penting untuk membangun masa depan pendidikan yang lebih baik.</p>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills" data-aos="fade-up">
+      <h2>🎯 My Skills</h2>
+      <div class="skill-list">
+        <span class="skill">🧠 HTML5</span>
+        <span class="skill">🌈 CSS</span>
+        <span class="skill">🔥 JavaScript</span>
+        <span class="skill">📱 Responsive Design</span>
+        <span class="skill">⛓ Git & GitHub</span>
+        <span class="skill">⚙ Tailwind</span>
+        <span class="skill">🖼️ Figma</span>
+        <span class="skill">✏️ corel</span>
+      </div>
+    </section>
+
+    <!-- Projects section -->
+    <section id="projects" data-aos="fade-up">
+      <h2>📁 Projects</h2>
+      <div class="projects-list">
+        <article class="project-item">
+          <h3>🕰️ Jam Digital</h3>
+          <p>Sebuah web yang berisi jam digital yang sangat menarik.</p>
+          <a href="Pak Sulthan/jam.html" class="project-link" target="_blank">🔗 Lihat Project</a>
+        </article>
+
+        <article class="project-item">
+          <h3>📝 Kalkulator</h3>
+          <p>Aplikasi kalkulator yang di buat menggunakan html css dan JavaScript.</p>
+          <a href="root.html" class="project-link" target="_blank">🔗 Lihat Project</a>
+        </article>
+
+      
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" data-aos="fade-up">\
+      <h2>📩 Contact Me</h2>
+      <form id="contact-form" novalidate>
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" name="name" placeholder="Nama Anda" required />
+        <div class="error" id="name-error"></div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Email Anda" required />
+        <div class="error" id="email-error"></div>
+
+        <label for="message">Pesan</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+        <div class="error" id="message-error"></div>
+
+        <button type="submit">📨 Kirim Pesan</button>
+        <p class="success-msg" id="success-message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="socials">
+      <a href="https://github.com/gralcr" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" width="30" alt="GitHub" /></a>
+      <a href="https://www.instagram.com/gralcr.jpeg/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="30" alt="Instagram" /></a>
+     
+    </div>
+    <p>&copy; 2025 Gregorius Alvaro - SMK Plus Pelita Nusantara</p>
+  </footer>
+  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // Efek ketik otomatis
+    const textNama = "Gregorius Alvaro";
+    const textWelcome = "Selamat Datang di situs web portfolio pribadi saya!";
+    let indexNama = 0;
+    let indexWelcome = 0;
+
+    function ketikNama() {
+      if (indexNama < textNama.length) {
+        document.getElementById("typing").innerHTML += textNama.charAt(indexNama);
+        indexNama++;
+        setTimeout(ketikNama, 100);
+      } else {
+        document.querySelectorAll(".cursor")[0].style.display = "none";
+      }
+    }
+
+    function ketikWelcome() {
+      if (indexWelcome < textWelcome.length) {
+        document.getElementById("welcome-text").innerHTML += textWelcome.charAt(indexWelcome);
+        indexWelcome++;
+        setTimeout(ketikWelcome, 50);
+      } else {
+        document.querySelectorAll(".cursor")[1].style.display = "none";
+      }
+    }
+
+    window.onload = function () {
+      ketikNama();
+      setTimeout(ketikWelcome, textNama.length * 100 + 500);
+    };
+  </script>
+  <script src="scr.js"></script>
+</body>
+</html>
